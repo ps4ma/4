@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>EL3ALAMY - Caching</title>
+    <meta name="author" content="ArabPixel">
+    <link rel="stylesheet" href="./includes/css/colors/default.css">
+    <link rel="stylesheet" href="./includes/css/layouts/index.css">
+    <link rel="stylesheet" href="./includes/css/cache.css">
+    <link rel="stylesheet" href="./includes/css/ahmed-brand.css">
+</head>
+
+<body class="bg-gray-900 text-white">
+    <main class="mainContainer">
+        <section class="cache-screen">
+            <div class="ahmed-cache-brand">
+                <img src="./includes/assets/custom/ahmed-logo.webp" alt="EL3ALAMY logo">
+                <a class="ahmed-contact" href="https://wa.me/201113900310">01113900310</a>
+                <a class="ahmed-contact" href="https://wa.me/201111023993">01111023993</a>
+            </div>
+            <div class="cache-title">Caching EL3ALAMY</div>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <div class="cache-subtitle" id="cacheStatus">Preparing...</div>
+        </section>
+        <div class="absolute bottom-10 text-center w-full">Firmware-Based Caching System</div>
+        <div id="fwElement" style="bottom: 1rem;" class="absolute text-center w-full"></div>
+    </main>
+
+    <iframe id="cacheFrame" src="about:blank"></iframe>
+
+    <script src="./includes/js/storage.js"></script>
+    <script src="./includes/js/testMode.js"></script>
+    <script src="./includes/js/firmware.js"></script>
+    <script>
+        var fwVersion = getPs4FwVersion();
+        var targetPage = fwVersion ? getCachePage(fwVersion) : null;
+
+        var statusEl = document.getElementById('cacheStatus');
+        var fillEl = document.getElementById('progressFill');
+        var frame = document.getElementById('cacheFrame');
+
+        // A desktop browser cannot identify PS4 firmware or run the PS4 AppCache flow.
+        document.getElementById('fwElement').textContent = fwVersion ? ('Firmware ' + fwVersion) : 'PS4 firmware: open this page in the PS4 browser';
+        if (!fwVersion || !targetPage) {
+            statusEl.textContent = 'PS4 cache is available only from the PS4 browser.';
+        } else {
+        // Listen for postMessages from the iframe (iframe_cache.js)
+        window.addEventListener('message', function (event) {
+            var data = event.data;
+            if (!data || !data.type) return;
+
+            if (data.type === 'CACHE_CHECKING') {
+                statusEl.textContent = 'Checking for updates...';
+
+            } else if (data.type === 'CACHE_DOWNLOADING') {
+                statusEl.textContent = 'Caching new files...';
+
+            } else if (data.type === 'CACHE_PROGRESS') {
+                if (data.percent >= 0) {
+                    fillEl.style.width = data.percent + '%';
+                    statusEl.textContent = 'Caching the update... ' + data.percent + '%';
+                } else if (data.loaded && data.total) {
+                    statusEl.textContent = 'Caching the update... (' + data.loaded + ' of ' + data.total + ')';
+                } else {
+                    statusEl.textContent = 'Caching the updates...';
+                }
+
+            } else if (data.type === 'CACHE_COMPLETE') {
+                fillEl.style.width = '100%';
+                statusEl.textContent = 'Cache complete! Redirecting...';
+                setTimeout(function () {
+                    window.location.replace(mainPage);
+                }, 1000);
+
+            } else if (data.type === 'CACHE_UPDATED') {
+                fillEl.style.width = '100%';
+                statusEl.textContent = 'Updated to latest version! Redirecting...';
+                setTimeout(function () {
+                    window.location.replace(mainPage);
+                }, 1000);
+
+            } else if (data.type === 'CACHE_UP_TO_DATE') {
+                fillEl.style.width = '100%';
+                statusEl.textContent = 'Already up to date! Redirecting...';
+                setTimeout(function () {
+                    window.location.replace(mainPage);
+                }, 800);
+
+            } else if (data.type === 'CACHE_ERROR') {
+                var reason = data.reason || 'Unknown error';
+                statusEl.textContent = 'Cache error: ' + reason;
+                setTimeout(function () {
+                    // window.location.replace(mainPage);
+                }, 3000);
+            }
+        }, false);
+
+        // Load the firmware-based cache page into the hidden iframe
+        statusEl.textContent = 'Starting cache for firmware ' + (fwVersion || 'unknown') + '...';
+        frame.src = targetPage;
+        }
+    </script>
+</body>
+
+</html>

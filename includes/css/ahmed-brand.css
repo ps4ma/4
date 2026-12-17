@@ -1,0 +1,83 @@
+/* EL3ALAMY branding - visual layer only; original exploit logic is untouched. */
+html, body {
+    min-height: 100%;
+    background: #070d20 url('../assets/custom/ahmed-background.webp') center center / cover fixed no-repeat !important;
+    background-attachment: fixed !important;
+}
+body { background-color: #111 !important; }
+.mainContainer, #initial-screen, #exploit-main-screen, .cache-screen, section {
+    background-color: transparent !important;
+}
+#ps-logo-container {
+    background: rgba(0,0,0,.18) !important;
+    border: 1px solid rgba(64,160,255,.55);
+    box-shadow: 0 8px 30px rgba(0,0,0,.28);
+}
+#ps-logo {
+    display: block;
+    width: clamp(150px, 24vw, 230px);
+    height: auto;
+    max-height: 230px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,.45));
+}
+.ahmed-contact {
+    display: inline-block;
+    margin: 10px auto 0;
+    padding: 7px 16px;
+    border-radius: 999px;
+    color: #fff !important;
+    background: rgba(4,12,35,.88);
+    border: 1px solid rgba(55,145,255,.85);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-decoration: none !important;
+    text-shadow: 0 1px 4px #000;
+}
+.ahmed-cache-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px auto;
+    position: relative;
+    z-index: 2;
+}
+.ahmed-cache-brand img {
+    display: block;
+    width: min(34vw, 170px);
+    height: auto;
+    max-height: 170px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,.6));
+}
+.ahmed-cache-brand a { font-size: 16px; }
+#console {
+    background: rgba(0,0,0,.62);
+    border: 1px solid rgba(255,190,70,.3);
+    border-radius: 10px;
+}
+@media (max-width: 700px) {
+    #ps-logo { width: clamp(130px, 42vw, 190px); max-height: 190px; }
+    .ahmed-cache-brand img { width: min(42vw, 150px); }
+}
+
+/* EL3ALAMY contact links */
+.el3alamy-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 8px auto 0;
+    position: relative;
+    z-index: 5;
+}
+.el3alamy-contacts .ahmed-contact { margin: 0; }
+.ahmed-cache-brand {
+    flex-wrap: wrap;
+}
+.ahmed-cache-brand .ahmed-contact { margin: 0; }
